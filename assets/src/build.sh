@@ -8,6 +8,7 @@ SRC=$(pwd -W 2>/dev/null || pwd)
 OUT=..
 EDGE="${EDGE:-/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe}"
 SITE="${SITE:-C:/Users/Jonis/Documents/Dev/jonathanjansson-dev}"
+CORNER=0x0d1117   # GitHub dark page colour, behind the cards' rounded corners
 SCALE=1.6   # cards: 450x400 css px -> 720x640
 
 shot() { # file width height scale out
@@ -23,20 +24,20 @@ shot banner.html 1280 400 2 "$OUT/banner.png"
 "$EDGE" --headless=new --disable-gpu --hide-scrollbars --force-prefers-reduced-motion --window-size=1280,2000   --virtual-time-budget=5000 --screenshot="$SRC/site-full.png" https://jonathanjansson.dev/ 2>/dev/null
 ffmpeg -v error -y -i "$SRC/site-full.png" -vf "crop=1140:586:70:800" "$SRC/site-work.png"
 rm -f "$SRC/site-full.png"
-shot card-site.html 450 400 $SCALE "$OUT/card-site.png"
+shot card-site.html 450 400 $SCALE "$SRC/card-site-alpha.png"
+ffmpeg -v error -y -f lavfi -i "color=c=$CORNER:s=720x640" -i "$SRC/card-site-alpha.png"   -filter_complex "[0:v][1:v]overlay=0:0" -frames:v 1 "$OUT/card-site.png"
+rm -f "$SRC/card-site-alpha.png"
 
 # 3. Jumps card: the duel clip (top half, both clients) over the card's slot, as a GIF
 shot card-jumps.html 450 400 $SCALE "$SRC/card-jumps-base.png"
 X=27; W=666; H=342   # the slot inside its 1px border: (17,17) 416x214 css px, times SCALE
-# GIF has no soft alpha, so the corners are filled with GitHub's page colour: one GIF per theme,
-# picked in the README with <picture> and prefers-color-scheme.
-for t in dark:0x0d1117 light:0xffffff; do
-  ffmpeg -v error -y -f lavfi -i "color=c=${t#*:}:s=720x640:r=12" -loop 1 -i "$SRC/card-jumps-base.png"     -i "$SITE/public/media/jumps-duel.mp4" -filter_complex "
-    [0:v][1:v]overlay=0:0[bg];
-    [2:v]crop=776:400:0:40,setpts=PTS/1.6,fps=12,scale=$W:$H:flags=lanczos[v];
-    [bg][v]overlay=$X:$X:shortest=1,split[a][b];
-    [a]palettegen=max_colors=128:stats_mode=diff[p];
-    [b][p]paletteuse=dither=sierra2_4a:diff_mode=rectangle" "$OUT/card-jumps-${t%%:*}.gif"
-done
+# GIF has no soft alpha, so the corners are filled with GitHub's dark page colour. (A dark and a light GIF
+# picked by #gh-dark-mode-only no longer works: GitHub showed both.) In light theme the card reads as a square tile.
+ffmpeg -v error -y -f lavfi -i "color=c=$CORNER:s=720x640:r=12" -loop 1 -i "$SRC/card-jumps-base.png"   -i "$SITE/public/media/jumps-duel.mp4" -filter_complex "
+  [0:v][1:v]overlay=0:0[bg];
+  [2:v]crop=776:400:0:40,setpts=PTS/1.6,fps=12,scale=$W:$H:flags=lanczos[v];
+  [bg][v]overlay=$X:$X:shortest=1,split[a][b];
+  [a]palettegen=max_colors=128:stats_mode=diff[p];
+  [b][p]paletteuse=dither=sierra2_4a:diff_mode=rectangle" "$OUT/card-jumps.gif"
 rm -f "$SRC/card-jumps-base.png"
 ls -la "$OUT"/*.png "$OUT"/*.gif

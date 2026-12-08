@@ -13,9 +13,10 @@ GitHub strips CSS and JS from READMEs, so all design lives in committed images (
 shown through `<img>` can't load web fonts, so images with text are committed as PNG (or SVG with text as paths).
 
 The images are made by `sh assets/src/build.sh` (needs Microsoft Edge and ffmpeg) from the HTML in `assets/src/`,
-with Geist from `assets/src/fonts/` (OFL). PNGs have transparent rounded corners. GIF has no soft alpha, so the
-Jumps card comes as `card-jumps-dark.gif` and `card-jumps-light.gif`, picked by GitHub's `#gh-dark-mode-only` /
-`#gh-light-mode-only` suffixes (a `<picture>` inside a link gets its image moved out of the link by GitHub).
+with Geist from `assets/src/fonts/` (OFL). The banner PNG has transparent rounded corners. GIF has no soft alpha, so
+the cards' corners are filled with GitHub's dark page colour (`#0d1117`); in light theme they read as square tiles.
+Don't use `#gh-dark-mode-only` / `#gh-light-mode-only`: GitHub showed both images (checked live, 8 Dec 2026), and
+a `<picture>` inside a link gets its image moved out of the link.
 `_preview/` is a local, git-excluded preview and never committed.
 
 ## Checking
