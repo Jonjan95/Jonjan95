@@ -17,9 +17,8 @@
 ### About me
 
 I'm Jonathan, a junior systems developer in Malmö, Sweden. Most of what I build started as something I needed
-myself: a jump leaderboard my WoW friends asked for, an app that reads job ads so I don't have to, a control room
-for my own projects. I work mostly in Java and Spring Boot, build with AI agents inside clear guardrails, and
-nothing counts as done until it's tested.
+myself: a jumping count addon my friends asked for, an app that reads job ads so I don't have to, a control room
+for my own projects. I work mostly in Java and Spring Boot and build with AI agents inside clear guardrails.
 
 ### Now building
 
