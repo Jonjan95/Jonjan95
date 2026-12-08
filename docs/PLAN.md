@@ -16,8 +16,8 @@ developer roles" badge is fine.
    best matches) and the Hub (a control room for running many projects: shared rules, skills, hand-overs).
    One line each, no private data, and no tool names for the Hub (Jonathan, 8 Dec: it may use other AI later).
 4. **Featured**: two cards side by side, each an image linking to its repo.
-   - **Jumps**: teal/green card (the site's `.art-jumps` gradient) with the jump duel as an animated GIF made
-     from the site's `jumps-duel.mp4` (ffmpeg, small: about 600 px wide, a few seconds, under ~3 MB).
+   - **Jumps**: teal/green card (the site's `.art-jumps` gradient) with the in-game duel GIF: JumpCounter's real
+     duel frame drawn in the game client from simulator data (from the Jumps repo), marked as a simulated duel.
      Leaderboard, jump duels, syncs between players with no server.
    - **jonathanjansson-dev**: deep blue card, same size, with the site's "Selected work" cards in a small
      browser window (the hero carries the LIA badge). Astro, static, tested

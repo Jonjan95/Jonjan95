@@ -1,7 +1,7 @@
 #!/bin/sh
 # Renders the README images into assets/. Needs Microsoft Edge and ffmpeg.
 #   sh assets/src/build.sh            from the repo root
-# SITE points at the jonathanjansson.dev checkout (read only) for the duel clip.
+# SITE points at the jonathanjansson.dev checkout (read only); the site card screenshots the live site.
 set -e
 cd "$(dirname "$0")"
 SRC=$(pwd -W 2>/dev/null || pwd)
@@ -33,11 +33,18 @@ shot card-jumps.html 450 400 $SCALE "$SRC/card-jumps-base.png"
 X=27; W=666; H=342   # the slot inside its 1px border: (17,17) 416x214 css px, times SCALE
 # GIF has no soft alpha, so the corners are filled with GitHub's dark page colour. (A dark and a light GIF
 # picked by #gh-dark-mode-only no longer works: GitHub showed both.) In light theme the card reads as a square tile.
-ffmpeg -v error -y -f lavfi -i "color=c=$CORNER:s=720x640:r=12" -loop 1 -i "$SRC/card-jumps-base.png"   -i "$SITE/public/media/jumps-duel.mp4" -filter_complex "
+# The duel is duel-ingame.gif: JumpCounter's real duel frame drawn in the game client from simulator data
+# (from the Jumps repo, docs/media/replay/). It is wider than the slot, so it sits at the slot's bottom at full
+# width, and the strip of wood above its frame is stretched (blurred, darker) to fill the space above.
+GH=$(( W * 250 / 644 ))
+ffmpeg -v error -y -f lavfi -i "color=c=$CORNER:s=720x640:r=12" -loop 1 -i "$SRC/card-jumps-base.png"   -i "$SRC/duel-ingame.gif" -filter_complex "
   [0:v][1:v]overlay=0:0[bg];
-  [2:v]crop=776:400:0:40,setpts=PTS/1.6,fps=12,scale=$W:$H:flags=lanczos[v];
+  [2:v]fps=12,split[g1][g2];
+  [g1]crop=644:20:0:0,scale=$W:$H-$GH:flags=bicubic,boxblur=4:1,eq=brightness=-0.2[blur];
+  [g2]scale=$W:$GH:flags=lanczos[sharp];
+  [blur][sharp]vstack[v];
   [bg][v]overlay=$X:$X:shortest=1,split[a][b];
-  [a]palettegen=max_colors=128:stats_mode=diff[p];
+  [a]palettegen=max_colors=160:stats_mode=diff[p];
   [b][p]paletteuse=dither=sierra2_4a:diff_mode=rectangle" "$OUT/card-jumps.gif"
 rm -f "$SRC/card-jumps-base.png"
 ls -la "$OUT"/*.png "$OUT"/*.gif

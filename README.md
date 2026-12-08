@@ -30,6 +30,6 @@ for my own projects. I work mostly in Java and Spring Boot and build with AI age
 ### Featured
 
 <p align="center">
-  <a href="https://github.com/Jonjan95/Jumps"><img src="assets/card-jumps.gif" width="49%" alt="Jumps, a World of Warcraft addon: two simulated players in a jump duel, scores counting up. Leaderboard and jump duels for friends and the guild, synced with no server. 50 of 50 scenarios pass before every release."></a>
+  <a href="https://github.com/Jonjan95/Jumps"><img src="assets/card-jumps.gif" width="49%" alt="Jumps, a World of Warcraft addon: a simulated jump duel, replayed in the game client, with the scores counting up to the end. Leaderboard and jump duels for friends and the guild, synced with no server. 50 of 50 scenarios pass before every release."></a>
   <a href="https://github.com/Jonjan95/jonathanjansson-dev"><img src="assets/card-site.png" width="49%" alt="jonathanjansson.dev, my portfolio built with Astro, shown in a small browser window: my site, with a write-up for each project. Static files, no server, a strict security policy. Playwright, axe and Lighthouse on every push."></a>
 </p>
