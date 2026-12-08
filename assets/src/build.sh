@@ -22,7 +22,7 @@ shot banner.html 1280 400 2 "$OUT/banner.png"
 
 # 2. Site card: the live "Selected work" section (not the hero: it carries the LIA badge), then the card around it
 "$EDGE" --headless=new --disable-gpu --hide-scrollbars --force-prefers-reduced-motion --window-size=1280,2000   --virtual-time-budget=5000 --screenshot="$SRC/site-full.png" https://jonathanjansson.dev/ 2>/dev/null
-ffmpeg -v error -y -i "$SRC/site-full.png" -vf "crop=1140:586:70:800" "$SRC/site-work.png"
+ffmpeg -v error -y -i "$SRC/site-full.png" -vf "crop=1200:543:40:846" "$SRC/site-work.png"
 rm -f "$SRC/site-full.png"
 shot card-site.html 450 400 $SCALE "$SRC/card-site-alpha.png"
 ffmpeg -v error -y -f lavfi -i "color=c=$CORNER:s=720x640" -i "$SRC/card-site-alpha.png"   -filter_complex "[0:v][1:v]overlay=0:0" -frames:v 1 "$OUT/card-site.png"

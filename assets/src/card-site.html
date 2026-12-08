@@ -1,10 +1,19 @@
 <!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+/* the screenshot sits in a small browser window, so it reads as "the site" rather than a loose page grab */
+.shot{display:flex;flex-direction:column;background:#0b0d11!important}
+.bar{flex:none;height:26px;display:flex;align-items:center;gap:6px;padding:0 10px;border-bottom:1px solid #ffffff14;background:#111419}
+.bar i{width:7px;height:7px;border-radius:50%;background:#2a2f38}
+.bar span{margin-left:8px;flex:1;height:15px;border-radius:5px;background:#07080a;border:1px solid #ffffff12;font:9.5px "Geist Mono",monospace;color:#a7adb8;display:flex;align-items:center;justify-content:center}
+.shot img{flex:1;min-height:0;object-position:center top}
+.shot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,#07080a)}
+</style>
 <div class="card art-site"><div class="art"></div>
-  <div class="shot"><img src="site-work.png" alt=""></div>
+  <div class="shot"><div class="bar"><i></i><i></i><i></i><span>jonathanjansson.dev</span></div><img src="site-work.png" alt=""></div>
   <div class="txt">
     <div class="k">Portfolio · Astro</div>
     <h3>jonathanjansson.dev</h3>
-    <p>My site and project write-ups. Static files, no server, a strict content security policy.</p>
+    <p>My site, with a write-up for each project. Static files, no server, a strict security policy.</p>
     <div class="pr">Playwright, axe and Lighthouse on every push</div>
   </div>
 </div>

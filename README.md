@@ -14,20 +14,23 @@
 
 <br>
 
-Junior systems developer in Malmö, Sweden. I work mostly in Java and Spring Boot, and nothing counts as done
-until it's tested. I build with Claude Code every day, inside guardrails: a spec first, a review pass, and tests
-before anything ships.
+### About me
+
+I'm Jonathan, a junior systems developer in Malmö, Sweden. Most of what I build started as something I needed
+myself: a jump leaderboard my WoW friends asked for, an app that reads job ads so I don't have to, a control room
+for my own projects. I work mostly in Java and Spring Boot, build with AI agents inside clear guardrails, and
+nothing counts as done until it's tested.
 
 ### Now building
 
 - **JobAgent**: a Java 21 and Spring AI app that reads new job ads every morning, scores them with AI and
   emails me a short digest of the best ones.
-- **The Hub**: my control room for running many projects with Claude Code. Shared rules, skills and
-  hand-overs between sessions, so every agent works inside the same guardrails.
+- **The Hub**: my control room for running many projects at once. Shared rules, skills and hand-overs between
+  them, so every project follows the same guardrails.
 
 ### Featured
 
 <p align="center">
   <a href="https://github.com/Jonjan95/Jumps"><img src="assets/card-jumps.gif" width="49%" alt="Jumps, a World of Warcraft addon: two simulated players in a jump duel, scores counting up. Leaderboard and jump duels for friends and the guild, synced with no server. 50 of 50 scenarios pass before every release."></a>
-  <a href="https://github.com/Jonjan95/jonathanjansson-dev"><img src="assets/card-site.png" width="49%" alt="jonathanjansson.dev, my portfolio built with Astro: static files, no server, a strict content security policy. Playwright, axe and Lighthouse on every push."></a>
+  <a href="https://github.com/Jonjan95/jonathanjansson-dev"><img src="assets/card-site.png" width="49%" alt="jonathanjansson.dev, my portfolio built with Astro, shown in a small browser window: my site, with a write-up for each project. Static files, no server, a strict security policy. Playwright, axe and Lighthouse on every push."></a>
 </p>
