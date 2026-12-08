@@ -1,30 +1,33 @@
-# Hi, I'm Jonathan
+<p align="center">
+  <a href="https://jonathanjansson.dev"><img src="assets/banner.png" width="100%" alt="Open to junior developer roles. Most of what I build started as something I needed myself. Jonathan Jansson, systems developer in Malmö, Sweden: Java, Spring, testing."></a>
+</p>
 
-Systems Developer student in Malmö, Sweden, focused on QA, test automation, Java/Spring Boot, and full-stack development.
+<p align="center">
+  <a href="https://jonathanjansson.dev"><b>jonathanjansson.dev</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/jonjan123/">LinkedIn</a>
+  &nbsp;·&nbsp;
+  <a href="https://www.curseforge.com/wow/addons/jumps">CurseForge</a>
+  &nbsp;·&nbsp;
+  <a href="mailto:hello@jonathanjansson.dev">hello@jonathanjansson.dev</a>
+</p>
 
-## Focus areas
+<br>
 
-- Java · Spring Boot · REST APIs
-- TypeScript · Next.js · React
-- PostgreSQL · Flyway · Docker
-- JUnit · MockMvc · Playwright · Testcontainers
-- GitHub Actions · CI/CD
+Junior systems developer in Malmö, Sweden. I work mostly in Java and Spring Boot, and nothing counts as done
+until it's tested. I build with Claude Code every day, inside guardrails: a spec first, a review pass, and tests
+before anything ships.
 
-## Featured project
+### Now building
 
-### [AI-Powered Test Engineer](https://github.com/Jonjan95/AI-Powered-Test-Engineer)
+- **JobAgent**: a Java 21 and Spring AI app that reads new job ads every morning, scores them with AI and
+  emails me a short digest of the best ones.
+- **The Hub**: my control room for running many projects with Claude Code. Shared rules, skills and
+  hand-overs between sessions, so every agent works inside the same guardrails.
 
-A full-stack QA/test automation project that turns user stories into generated test cases and Playwright test scripts.
+### Featured
 
-Built with Spring Boot, Next.js, PostgreSQL, Flyway, Playwright, Testcontainers, Docker, GitHub Actions, and a configurable mock/OpenAI provider.
-
-### [CortexGrid](https://github.com/Jonjan95/CortexGrid)
-
-A local-first prototype exploring how developers can decide what work belongs to them and what can be delegated to Codex. It turns a development task into mode-specific execution contracts, editable prompts, visual workflows, and deterministic simulations.
-
-I built CortexGrid as a short AI-assisted summer learning project after realizing that effective prompting is less about finding magic words and more about clearly defining responsibility, boundaries, and validation. [Read the story behind CortexGrid →](https://github.com/Jonjan95/CortexGrid#why-i-built-cortexgrid)
-
-## Contact
-Email: jonis.jansson@hotmail.com
-
-Malmö, Sweden
+<p align="center">
+  <a href="https://github.com/Jonjan95/Jumps"><img src="assets/card-jumps-dark.gif#gh-dark-mode-only" width="49%" alt="Jumps, a World of Warcraft addon: two simulated players in a jump duel, scores counting up. Leaderboard and jump duels for friends and the guild, synced with no server. 50 of 50 scenarios pass before every release."></a><a href="https://github.com/Jonjan95/Jumps"><img src="assets/card-jumps-light.gif#gh-light-mode-only" width="49%" alt="Jumps, a World of Warcraft addon: two simulated players in a jump duel, scores counting up. Leaderboard and jump duels for friends and the guild, synced with no server. 50 of 50 scenarios pass before every release."></a>
+  <a href="https://github.com/Jonjan95/jonathanjansson-dev"><img src="assets/card-site.png" width="49%" alt="jonathanjansson.dev, my portfolio built with Astro: static files, no server, a strict content security policy. Playwright, axe and Lighthouse on every push."></a>
+</p>

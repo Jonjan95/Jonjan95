@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{width:1280px;height:400px}
+.frame{position:relative;width:100%;height:100%;border-radius:20px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.glow{position:absolute;inset:0;background:radial-gradient(70% 75% at 50% -10%,#1b2a4a99,transparent 70%),radial-gradient(500px circle at 50% 0,#5a7bd61c,transparent 60%)}
+.grain{position:absolute;inset:0;background-image:radial-gradient(#ffffff0d 1px,transparent 1px);background-size:22px 22px;-webkit-mask:radial-gradient(60% 80% at 50% 30%,#000,transparent 75%)}
+.hero{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0}
+.me{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px}
+.me i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#2a3a63,#0f1420);border:1px solid #2a3140;display:grid;place-items:center;font:500 11.5px "Geist Mono",monospace;font-style:normal;color:#c9d4ea}
+h1{font-size:64px;font-weight:600;letter-spacing:-.045em;line-height:1;margin:26px 0 22px;max-width:none;font-size:60px}
+h1 span{color:var(--dim)}
+.badge{display:inline-flex;gap:10px;align-items:center;border:1px solid #232833;background:#0d1015cc;border-radius:999px;padding:7px 16px 7px 12px;font-size:15px;color:#c9ced6}
+.badge i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px #5ee39a22}
+.tags{font-size:14px;color:var(--soft);letter-spacing:.02em}
+.tags b{color:#3a414e;font-weight:400;margin:0 10px}
+</style>
+<div class="frame"><div class="glow"></div><div class="grain"></div>
+<div class="hero">
+  <span class="badge"><i></i>Open to junior developer roles</span>
+  <h1>Most of what I build started as<br><span>something I needed myself.</span></h1>
+  <div class="tags mono">Jonathan Jansson<b>/</b>Systems developer<b>/</b>Malmö, Sweden<b>/</b>Java · Spring · testing</div>
+</div>
+</div>
