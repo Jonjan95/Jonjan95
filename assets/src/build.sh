@@ -25,11 +25,10 @@ if has banner; then
 shot banner.html 1280 400 2 "$OUT/banner.png"
 fi
 
-# 2. Site card: the live "Selected work" section (not the hero: it carries the LIA badge), then the card around it
+# 2. Site card: the live hero in its night theme (the Oresund bridge), framed in a small browser window.
+#    1440x652 is the slot's shape, so the whole hero fits without cropping.
 if has site; then
-"$EDGE" --headless=new --disable-gpu --hide-scrollbars --force-prefers-reduced-motion --window-size=1280,2000   --virtual-time-budget=5000 --screenshot="$SRC/site-full.png" https://jonathanjansson.dev/ 2>/dev/null
-ffmpeg -v error -y -i "$SRC/site-full.png" -vf "crop=1200:543:40:846" "$SRC/site-work.png"
-rm -f "$SRC/site-full.png"
+"$EDGE" --headless=new --disable-gpu --hide-scrollbars --force-prefers-reduced-motion   --blink-settings=preferredColorScheme=0 --window-size=1440,652 --virtual-time-budget=8000   --screenshot="$SRC/site-hero.png" https://jonathanjansson.dev/ 2>/dev/null
 shot card-site.html 450 400 $SCALE "$SRC/card-site-alpha.png"
 ffmpeg -v error -y -f lavfi -i "color=c=$CORNER:s=720x640" -i "$SRC/card-site-alpha.png"   -filter_complex "[0:v][1:v]overlay=0:0" -frames:v 1 "$OUT/card-site.png"
 rm -f "$SRC/card-site-alpha.png"

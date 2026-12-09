@@ -20,9 +20,8 @@ developer roles" badge is fine.
      (`duel-real.gif`): a simulated duel shown in the addon's real windows recorded in the game client, labelled
      "Simulated duel" on the card.
      Leaderboard, jump duels, syncs between players with no server.
-   - **jonathanjansson-dev**: deep blue card, same size, with the site's "Selected work" cards in a small
-     browser window (the hero carries the LIA badge). Astro, static, tested
-     with Playwright and axe.
+   - **jonathanjansson-dev**: deep blue card, same size, with the live site's hero in its night theme (the
+     Öresund bridge) in a small browser window. Astro, static, tested with Playwright and axe.
 5. **Links** as a quiet row: jonathanjansson.dev · LinkedIn (linkedin.com/in/jonjan123) · CurseForge (Jumps) ·
    hello@jonathanjansson.dev.
 
